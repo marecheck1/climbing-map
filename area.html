@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<title>Detail oblasti</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;padding:20px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:6px}
+th{background:#eee}
+</style>
+</head>
+<body>
+<h1 id="name"></h1>
+<div id="meta"></div>
+<table>
+<thead><tr><th>Názov</th><th>Typ</th><th>Obt.</th><th>Dĺžky</th></tr></thead>
+<tbody id="routes"></tbody>
+</table>
+<script>
+const id=new URLSearchParams(location.search).get('id');
+Promise.all([
+ fetch('data/areas.json').then(r=>r.json()),
+ fetch('data/routes.json').then(r=>r.json())
+]).then(([areas,routes])=>{
+ const a=areas.find(x=>x.id===id);
+ document.getElementById('name').textContent=a.name;
+ document.getElementById('meta').textContent=a.region+' • '+a.rock;
+ document.getElementById('routes').innerHTML=routes
+  .filter(r=>r.area_id===id)
+  .map(r=>`<tr><td>${r.name}</td><td>${r.type}</td><td>${r.grade} ${r.grade_system}</td><td>${r.pitches||''}</td></tr>`)
+  .join('');
+});
+</script>
+</body>
+</html>

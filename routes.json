@@ -1,0 +1,4 @@
+[
+ {"id":"sokol","area_id":"kalamarka","name":"Sokol","type":"Sport","grade":"8a","grade_system":"FR","pitches":1},
+ {"id":"chiroptera","area_id":"sulov","name":"Chiroptera","type":"Sport","grade":"9a+","grade_system":"FR","pitches":1}
+]
